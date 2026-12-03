@@ -1,62 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
-
-    <title>Operation Spark || Runtime!</title>
-    <meta name="description" content="Operation Spark Motion Poem" />
-    <meta name="author" content="operationspark.org" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link href="css/bootstrap.min.css" rel="stylesheet" media="screen" />
-    <link href="css/style.css" rel="stylesheet" />
-
-    <!-- all core CreateJS and 3rd party libraries are listed here: -->
-    <script src="bower_components/lodash/lodash.min.js"></script>
-    <script src="bower_components/bluebird/js/browser/bluebird.min.js"></script>
-    <script src="js/lib/proton-1.0.0.min.js"></script>
-    <script src="bower_components/easeljs/lib/easeljs-0.8.2.min.js"></script>
-    <script src="bower_components/PreloadJS/lib/preloadjs-0.6.2.min.js"></script>
-    <script src="bower_components/TweenJS/lib/tweenjs.min.js"></script>
-    <script src="bower_components/SoundJS/lib/soundjs-0.6.2.min.js"></script>
-    <script src="bower_components/opspark-draw/draw.js"></script>
-    <script src="bower_components/racket/racket.js"></script>
-
-    <!-- our app javascript code -->
-    <script src="js/util/load.js"></script>
-    <script src="js/util/spin.min.js"></script>
-    <script src="js/util/point.js"></script>
-    <script src="js/spritesheet.js"></script>
-    <script src="js/world/rules.js"></script>
-    <script src="js/particle/particleManager.js"></script>
-    <script src="js/orb/orbManager.js"></script>
-    <script src="js/projectile/projectileManager.js"></script>
-    <script src="js/view/pacifier.js"></script>
-    <script src="js/view/background.js"></script>
-    <script src="js/view/ground.js"></script>
-    <script src="js/view/hud.js"></script>
-    <script src="js/player/halle.js"></script>
-    <script src="js/player/playerManager.js"></script>
-    <script src="js/opspark.js"></script>
-    <script src="js/game.js"></script>
-    <script src="js/init.js"></script>
-    <script src="js/levelData.js"></script>
-    <script src="js/runLevels.js"></script>
-
-    <!--Load Additional Scripts Here-->
+    <title>Runtime Neo</title>
+    <link rel="stylesheet" href="runtime.css" />
+    <script src="https://code.jquery.com/jquery-3.1.0.js"></script>
+    <script src="setup.js"></script>
+    <script src="levels.js"></script>
+    <script src="scenery.js"></script>
+    <script src="student.js"></script>
+    <script src="main.js"></script>
   </head>
-  <body>
-    <div id="main">
-      <canvas id="canvas" width="500" height="500"></canvas>
-    </div>
-    <script id="index">
-      (function () {
-        "use strict";
-        background(window);
-        makeLevelData(window);
-        runLevels(window);
-        init(window);
-      })();
-    </script>
+  <body id="body">
+    <canvas id="gameCanvas" width="1400" height="750"></canvas>
+    <img id="player" src="images/halle.png" />
+    <img id="projectile" src="images/projectile.png" />
+    <img id="basicPlatform" src="images/interactable/basicPlatform.png" />
+    <img id="spikes" src="images/interactable/spikes.png" />
+    <img id="bug" src="images/interactable/bug.png" />
+    <img id="healthUp" src="images/interactable/healthUp.png" />
+    <img id="flag" src="images/interactable/flag.png" />
+    <img id="moon" src="images/backgrounds/moon.png" />
+    <img id="building" src="images/backgrounds/building.png" />
+    <img id="lamp" src="images/backgrounds/lamp.png" />
   </body>
 </html>

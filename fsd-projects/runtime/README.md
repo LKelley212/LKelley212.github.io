@@ -1,799 +1,1004 @@
-# Runtime
+# Runtime Neo 🏃‍➡️
 
-Meet Halle, the official Operation Spark robot.
-
-Halle
-<br>
-<img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/Halle.gif">
-
-Halle has some cool moves but nobody to play with. Let's build our own game using Halle!
+### A multi-level platformer game project using a beginner-friendly JavaScript engine.
 
 **Table of Contents**
 
-- [Getting Started](#getting-started)
+- [Before You Start](#before-you-start)
+  - [Objective](#objective)
+  - [Functions Recap](#functions-recap)
 - [Lesson Steps](#lesson-steps)
-  - [TODO 0 : Brainstorming](#todo-0--brainstorming)
-  - [TODO 1 : Adding A Background](#todo-1--adding-a-background)
-  - [Reading Time: Drawing With Create.js](#reading-time-drawing-with-createjs)
-  - [TODO 2 : Create Your Own Background](#todo-2--create-your-own-background)
-  - [TODO 3 : Animate the Background](#todo-3--animate-the-background)
-  - [TODO 4 : Creating a Parallax Effect](#todo-4--creating-a-parallax-effect)
-  - [TODO 5 : Create Your First Obstacle](#todo-5--create-your-first-obstacle)
-  - [TODO 6 : Make Many Obstacles](#todo-6--make-many-obstacles)
-  - [TODO 7 : Enemies!](#todo-7--enemies)
-  - [TODO 8 : Enemy Properties](#todo-8--enemy-properties)
-  - [TODO 9 : Enemy Function](#todo-9--enemy-function)
-  - [TODO 10 : Design A Reward](#todo-10--design-a-reward)
-  - [TODO 11 : Add an End-Of-Level Marker](#todo-11--add-an-end-of-level-marker)
-  - [TODO 12 : Use Level Data to Create Obstacles](#todo-12--use-level-data-to-create-obstacles)
-  - [TODO 13 : Loop Over Data](#todo-13--loop-over-data)
-  - [TODO 14 : Go Live](#todo-14--go-live)
+  - [Work Flow](#work-flow-how-to-navigate-through-the-lesson-steps)
+  - [TODO 0: Preview Your Site](#todo-0-preview-your-site-with-live-server)
+  - [TODO 1: Add Scenery](#todo-1-add-scenery)
+  - [TODO 2: moveScenery](#todo-2-movescenery)
+  - [TODO 3: generateLevel](#todo-3-generatelevel)
+  - [TODO 4: Create](#todo-4-create)
+  - [TODO 5: Filter](#todo-5-filter)
+  - [TODO 6: moveGameObjects](#todo-6-movegameobjects)
+  - [TODO 7: Customize Your First Level](#todo-7-customize-your-first-level)
+  - [TODO 8: handleProjectileCollisions](#todo-8-handleprojectilecollisions)
+  - [TODO 9: handleHallebotGenericCollisions](#todo-9-handlehallebotgenericcollisions)
+  - [TODO 10: triggerLevelTransition](#todo-10-triggerleveltransition)
+  - [TODO 11: Customize Your Second Level](#todo-11-customize-your-second-level)
+  - [TODO 12: Make a Third Level from Scratch](#todo-12-make-a-third-level-from-scratch)
+  - [TODO 13: Go Live](#todo-13-go-live)
 
-# Getting Started
+<br><br>
 
-## Installation 
+# Before You Start
 
-Runtime should be installed automatically when you clone the repository. If the initial setup is not working, you can install the dependencies manually by running the following commands in the terminal:  
-```bash
-cd fsd-projects/runtime
-npm install -g bower
-bower install
-cd ../..
-```
+## **Objective**
 
-If you run into any issues, please let your instructor know. 
+Welcome to Runtime Neo! 🎮  
+In this project, you will design and program a **multi-level platformer game** using a powerful but beginner-friendly JavaScript engine. You will work with **modular functions**, **game objects**, and **customizable levels** while learning how functions interact to create a playable game world.
 
-## Run the program
+By the end of this project, you will:
 
-Preview the `index.html` file.
+- Build and customize multiple levels.
+- Create objects using reusable factory-style functions.
+- Control background parallax motion.
+- Manage collisions between HalleBot, enemies, obstacles, and projectiles.
+- Trigger level transitions and create fully original stages.
 
-You should see Halle running on a blank background and you should be able to press the appropriate keys to make her jump and shoot.
+Let’s bring your game to life!
 
-## Important if you plan on making your own web pages one day
+<br><br>
 
-Go back and look at the `index.html` file. `index.html` is an example of the kind of index file you might see in a real-world project. The majority of the code is not in `index.html` itself but is loaded as external scripts.
+## **Functions Recap**
 
-```html
-<script src="js/util/load.js"></script>
-<script src="js/util/spin.min.js"></script>
-<script src="js/util/point.js"></script>
-<script src="js/spritesheet.js"></script>
-...
-<script src="js/view/ground.js"></script>
-<script src="js/player/halle.js"></script>
-<script src="js/player/playerManager.js"></script>
-<script src="js/opspark.js"></script>
-```
+In this project, you will implement several functions that control the game world. Each function has a clear purpose and will be called automatically by the engine as the game runs.
 
-The scripts are organized so that each script handles one aspect of the game, with each name describing what they do. Professional developers break code into scripts or modules so that the code is easier to understand and so that many people can work on the code at the same time.
+Below is a quick summary of the function names you will implement:
 
-Some of the scripts are _library_ or _third-party_ code. This is code that other people wrote that we can use to do cool stuff.
+- moveScenery()
+- generateLevel()
+- create(obj)
+- filterObjects(type)
+- moveGameObjects()
+- handleProjectileCollisions()
+- handleHallebotGenericCollisions()
+- triggerLevelTransition()
 
-```html
-<script src="bower_components/easeljs/lib/easeljs-0.8.1.min.js"></script>
-<script src="bower_components/PreloadJS/lib/preloadjs-0.6.1.min.js"></script>
-<script src="bower_components/TweenJS/lib/tweenjs-0.6.1.min.js"></script>
-<script src="bower_components/SoundJS/lib/soundjs-0.6.1.min.js"></script>
-<script src="bower_components/opspark-draw/draw.js"></script>
-```
+These functions will be written inside designated sections in **student.js**. All of the functions already exist as empty shells, so your job is to fill in the logic.
 
-For this project, we will be using the [create.js](http://createjs.com/) library to draw and animate our game.
+<br><br><br><br>
 
 # Lesson Steps
 
-## TODO 0 : Brainstorming
+## **Work Flow: How to Navigate Through the Lesson Steps**
 
-Before we start coding, we have to decide what kind of game we want to build with Halle. Look at the kind of moves that Halle can make and imagine how they would fit into **your** game.
+🎯 **Goal:** Follow the TODO steps one at a time to gradually build your fully functional game.
 
-Start by creating a shared document on Google Drive. Write down notes for your ideas. Below is everything that you need to decide.
+---
 
-1. You will need to decide on a general _theme_ for the game. What kind of world is Halle in? Is she in space, in a factory, on the streets of New Orleans?
+### Step-by-Step Work Flow
 
-2. Find images online that fit your theme. Definitely copy them into your `img` folder, and optionally into your Google doc as well. You can do so by first downloading the images, and subsequently uploading them into Gitpod.
+1. 📂 **Open the `student.js` file** inside your Runtime Neo project folder.
+2. Carefully read each TODO section and write your code in the designated areas.
+3. 🖥️ **Preview your game often with Live Server** to check your progress.
 
-3. What are the _game mechanics_? What are the goals and what are the challenges? What might Halle encounter as the game progresses? Are there points or a score? How does the game end?
+---
 
-4. Finally, come up with good _names_ for your game levels and obstacles. You will be naming everything, but if you later change your mind, don't worry. You can always change it later in your code.
+### 💡 Key Reminders
 
-## TODO 1 : Adding A Background
+- Read each TODO carefully before typing.
+- Preview frequently to confirm your game behaves correctly.
+- Do **not** edit `main.js` — it contains core logic used by your functions.
 
-- **1a)** Choose your own background color!
+---
 
-  **FIND:** The file `js/view/background.js`, where the variable `backgroundFill` is defined (around line 36).
+<br>
 
-  `backgroundFill` holds the rectangle object returned by the `draw.rect()` function (see Drawing With Create.js below). The `draw.rect()` function takes the following arguments:
+### ✅ **Check Your Work!**
 
-  ```js
-  draw.rect(width, height, fillColor);
-  ```
+After each TODO:
 
-  **CODE:** This is more tweaking than coding, but you should do the following nonetheless.
+- Ensure the game behaves the way the TODO describes.
+- If something looks wrong, re-read the TODO and refresh with Live Server.
 
-  In the `draw.rect()` function call that creates the yellow background:
+<br><br><br><br>
 
-  - Choose a color that you want for your background and adjust the `fillColor` argument .
-  - Change the height of the background. Try out the following values and **choose which one you like best**. Try `canvasHeight`, `100`, and `groundY`, or other values if you don't like any of those.
+## TODO 0: Preview Your Site with Live Server
 
-  As a last step, depending on the background you've built, your heads-up-display may be hard to see or just plain ugly. Modify the colors used by `js/view/hud.js` to match your background.
+🎯 **Goal:** Make sure your project runs in the browser so you can see your game as you develop it.
 
-# Reading Time: Drawing With Create.js
+Follow the same “Right-click index.html → Open with Live Server” workflow as in previous projects.
 
-# (Read if you want to customize graphics, which you should definitely do)
+Confirm:
 
-> <details> <summary> Click the arrow to read about adding graphics! </summary>
->
-> ## NOTE: Do not copy any code in this section. Just read this section. It will help you understand how to customize your background in TODO 3
->
-> Create.js is a **library** of functions stored in the `draw` Object that let you add drawings to your program. Each function returns a new Object with properties that define the object's appearance, location on the screen, and much more.
->
-> So, in order to draw something you will create a _shape variable_ that will hold that object:
->
-> | Image                                                                                                                               | Code                                                                       |
-> | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-> | <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/rect.png">   | `var shape = draw.rect(width, height, color, strokeColor, strokeWidth);`   |
-> | <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/line.png">   | `var shape = draw.line(fromX, fromY, toX, toY, strokeColor, strokeWidth);` |
-> | <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/circle.png"> | `var shape = draw.circle(radius, color, strokeColor, strokeWidth);`        |
-> | <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/moon.png">   | `var shape = draw.bitmap('img/moon.png');`                                 |
->
-> In order to make your shape show on sreen you will need to add it to the `background` by calling
->
-> ```js
-> background.addChild(shape);
-> ```
->
-> Your shape will be created so that it appears at the upper-left hand corner of the screen, at `(0,0)` in your game's coordinate system, but you can place a shape anywhere on the screen by setting its `x` and `y` properties.
->
-> ```js
-> shape.x = 100;
-> shape.y = 45;
-> ```
->
-> Remember that `x` and `y` refer to a coordinate system which has an origin (0,0) in the upper-left hand corner. `x` becomes larger as you move to the right. `y` becomes larger as you move downward.
->
-> ## Helpful Variables
->
-> We've defined a couple of variables that should help you draw shapes in the right place.
->
-> `canvasWidth` is the total width of the game screen  
-> `canvasHeight` is the total height of the game screen  
-> `groundY` is the y coordinate of the ground line
->
-> See the [opspark-draw documentation](https://libraries.io/bower/opspark-draw) for more details on drawing functions you can use or look at the source directly in your project at `bower_components/opspark-draw/draw.js`. You can also use anything in the [create.js API](http://www.createjs.com/docs/easeljs/modules/EaselJS.html).
->
-> ## Adding your own Images for a bitmap object
->
-> The moon.png image is stored in the img folder. You can add your own custom images too! Once you have downloaded the image you would like to add (you can easily find png pictures by adding .png to your google image search) you can upload that file to your workspace.
->
-> - Select the img folder
-> - Right click on the img folder -> Upload -> Select / Drag & Drop downloaded image.
-> - Move that image into the img folder
-> - call `draw.bitmap()` using 'img/<name of your picture.png>' for the argument
->
-> </details>
+- The canvas loads
+- HalleBot is visible
+- The placeholder level displays scenery and objects
 
-## TODO 2 : Create Your Own Background
+<br><br><br><br>
 
-You are free to customize the background however you wish, but you should at least make one prominent feature and one many-component feature (see the stars below). If you don't want to customize the background, then you can simply add a moon and stars as described below.
+## **TODO 1: Add Scenery**
 
-**NOTE:** The order that you add shapes to your background matters so be sure to add any additional shapes _below_ where you add backgroundFill to the background.\*\*
+🎯 **Goal:** Add **background objects** to your levels, such as moons, buildings, and light posts.
 
-- **2a)** **FIND:** `TODO: 2` in `js/view/background.js` within the `render()` function. Both the moon and star field will be created there. If you make a custom background, it should also go there.
+---
 
-### Moon
+### Step-by-Step Instructions
 
-<img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/big-moon.png">
+1. **🔍 Open the scenery.js file**  
+   Locate the building and lamp objects inside it.
 
-**REMINDER:** You can add images to your background using `draw.bitmap()`
+2. **Review the starting code for buildings**  
+   The building object currently contains only one instance:
 
-**CODE:** Add the following code into the render function. You should tweak the variable values to move the moon to a good location (the `x` and `y` properties) and give it the proper size (the `scaleX` and `scaleY` properties).
+   - x: 0
+   - width: 100
+   - height: 300
+   - speedX: -2
 
-```js
-var moon = draw.bitmap("img/moon.png");
-moon.x = 300;
-moon.y = 200;
-moon.scaleX = 10.0;
-moon.scaleY = 10.0;
-background.addChild(moon);
-```
+3. **Add more building instances**
 
-### Star Field
+   - Add new objects to the instances array
+   - Vary values for:
+     - x (horizontal position)
+     - width and height (size of each structure)
+     - speedX (scroll speed; negative values move left)
 
-<img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/stars.png">
+4. **Repeat the process for lamps (light posts)**
+   - Add multiple lamp objects
+   - Adjust their properties to create depth and parallax variation
 
-- **2b)** **CODE:** Use a `for` loop to draw a bunch of objects to the screen. Make at least 100 and at most 1000. The code that should go inside of your for loop is as follows:
+---
 
-```js
-var circle = draw.circle(10, "white", "LightGray", 2);
-circle.x = canvasWidth * Math.random();
-circle.y = groundY * Math.random();
-background.addChild(circle);
-```
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Instances</strong>: Each background element (like a building or lamp) is represented as an object inside its <code>instances</code> array. Adding more instances increases visual variety.<br><br>
+      <strong>Properties</strong>: Each instance has properties that define its position, size, and movement speed. Adjusting these values changes how the object appears and behaves in the game world.<br><br>
+    </td>
+  </tr>
+</table>
 
-- **2c)** **CODE:** Try changing the above code to make the result look more like actual stars. You'll want to draw something other than circles to do that, so check the **Drawing With Create.js** section above if you haven't already.
+---
 
-## TODO 3 : Animate the Background
+<br>
 
-> <details> <summary> Click to see important animation information </summary>
->
-> If you look in the upper left-hand corner of the game, you will see something like "57 fps". That means the game is running at 57 frames-per-second. Each "frame" is one drawing of our game and so we are redrawing the game 57 times every second. By making slight changes to what we draw over time we can give the illusion of motion.
->
-> In `background.js`, the `render()` function sets up our scene and the `update()` function is called once per frame. Whatever changes we make to the scene are drawn on the next frame.
->
-> </details>
+### ✅ **Check Your Work!**
 
+- Your `building.instances` array contains multiple objects with different sizes and positions.
+- Your `lamp.instances` array also contains several varied objects.
+- When you preview the game, you see multiple buildings and lamps displayed at the specified positions, but they will not be moving yet.
+
+<br><br><br><br>
+
+## **TODO 2: moveScenery**
+
+🎯 **Goal:** Implement custom **parallax movement** so your background layers (buildings and lamps) scroll across the screen and loop seamlessly.
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate the `moveScenery` function**
+
+   - Open **student.js**
+   - Find the function named `moveScenery`
+
+2. **Loop through `building.instances`**
+
+   - In `moveScenery`, iterate over the `scenery.building.instances` array.
+   - Store the current instance in a variable for easy access via
+
+   ```javascript
+   var buildingInstance = scenery.building.instances[i];
+   ```
+
+   - For each instance, update its `x` position by adding both the instance’s `speedX` and the `currentLevel.speed` value.
+
+3. **Loop through `lamp.instances`**
+
+   - Repeat the same pattern for the `lamp.instances` array.
+   - Loop through each lamp instance and adjust its `x` position with the same logic.
+
+4. **Detect when scenery moves off the left edge**
+
+   - Inside each loop (for both buildings and lamps), add a **conditional** to see when an instance has completely left the screen on the left side.
+   - You will know it’s off-screen when:
+
+     - The instance’s right edge (`x` position plus `width`) is **less than 0**.
+     - That means the object is no longer visible on the canvas.
+
+5. **Wrap scenery to the right side**
+
+   - When an instance has moved fully off the left side:
+
+     - Reset its `x` position to equal the corresponding `loopWidth` value for each instance type. For example, you would set building instances using the code:
+
+       ```javascript
+       buildingInstance.x = scenery.building.loopWidth;
+       ```
+
+---
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Parallax Movement</strong>: By giving different background objects different <code>speedX</code> values, you create a parallax effect where some layers move slower (farther away) and others move faster (closer to the camera).<br><br>
+      <strong>Level Speed</strong>: Adding each instance's <code>speedX</code> to <code>currentLevel.speed</code> lets you increase all scenery movement based on how fast the level is currently scrolling.<br><br>
+      <strong>Wrap-Around Logic</strong>: Checking when an object has moved fully off the screen (for example, when <code>x + width &lt; 0</code>) and then moving it to the right side creates a continuous, looping background.
+    </td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- When you preview the game:
+  - Buildings and lamps **continuously scroll** across the screen, and
+  - Different `speedX` values create a clear **parallax effect**.
+- When a building or lamp moves completely off the left side, it reappears on the right side rather than disappearing forever.
+
+<br><br><br><br>
+
+## **TODO 3: generateLevel**
+
+🎯 **Goal:** Write the function that reads the current level’s data and creates every game object defined in it.
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate the `generateLevel` function**
+
+   - Open **student.js**
+   - Find the function named `generateLevel`
+
+2. **Loop through `currentLevel.gameObjects`**
+
+   - Inside `generateLevel`, create a loop that goes through the `currentLevel.gameObjects` array.
+
+3. **Store the current object in a variable**
+
+   - Inside the loop, store the current game object in a variable called `currentObject`.
+
+4. **Create the object with `create(currentObject)`**
+
+   - Still inside the loop, call the `create` function and pass in the current object as an argument.
+
+5. **Log object details to check your work**
+
+   - To confirm every object is being processed, `console.log` the `type` and `kind` of each object.
+
+   - After checking your work below, you should remove or comment out these logs.
+
+---
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Level Data</strong>: The <code>currentLevel.gameObjects</code> array contains every object that should appear in the level (players, enemies, platforms, scenery, etc.). Each entry is a data object describing what to create.<br><br>
+      <strong>Array Iteration</strong>: A loop lets you visit each item in <code>gameObjects</code> and apply the same action to all of them.<br><br>
+      <strong>Debug Logging</strong>: Printing <code>currentObject.type</code> and <code>currentObject.kind</code> helps verify that no objects are being skipped during level generation.
+    </td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- Inside of your loop, `console.log` each object's `type` and `kind`
+- When you run the game and open the console, you should see a complete list of all object types and kinds defined in the level.
+
+<br><br><br><br>
+
+## **TODO 4: Create**
+
+🎯 **Goal:** Complete the `create(obj)` function to make new objects appear on screen.
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate the `create` function**
+
+   - Open **student.js**
+   - Find the function named `create`
+   - This function should take **one argument**, the object being created.
+
+2. **Check the object’s `type`**
+
+   - Inside `create`, check the `type` property of the passed-in argument.
+   - Use a series of conditionals to check which type it matches.
+   - The possible types are:
+     - `"obstacle"`
+     - `"enemy"`
+     - `"powerup"`
+     - `"goal"`
+     - `"platform"`
+
+3. **Call the corresponding `make` function**
+
+   - For each possible type, call the appropriate "make" function, which is something we call a factory function.
+   - The available `make` functions correspond directly to the types listed above.
+   - Pass the entire object into the function so it has all the data it needs.
+
+---
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Factory Pattern</strong>: The <code>create</code> function decides which specialized builder function should handle each object.<br><br>
+      <strong>Conditional Statements</strong>: Using <code>if</code> or <code>else if</code> statements lets you run different code depending on what <code>type</code> the object has.
+    </td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- Open your game in the browser.
+- When you generate a level, all objects in your current level should now appear in the game correctly.
+
+<br><br><br><br>
+
+## **TODO 5: Filter**
+
+🎯 **Goal:** Write `filterObjects(type)` to return a list of objects that match the given type.
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate the `filterObjects` function**
+
+   - Open **student.js**
+   - Find the function named `filterObjects`
+   - This function should receive one argument: the type you want to filter for.
+
+2. **Create an empty array to store the matches**
+
+   - Inside the function, start by creating a new array.
+
+3. **Loop over all game objects**
+
+   - Use a loop to go through `gameObjects` one by one.
+
+4. **Check the object’s type**
+
+   - Inside the loop, check whether the current object’s `type` matches the type passed into the function.
+   - If it matches, add it to your new array.
+
+5. **Return the result**
+
+   - After the loop finishes, return your new array.
+
+---
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Filtering</strong>: Filtering means taking a larger set of data and selecting only the pieces that meet specific criteria.<br><br>
+      <strong>Type Matching</strong>: Many game engines use a <code>type</code> property to categorize objects (enemies, platforms, goals, etc.). Filtering by type lets you work with specific groups easily.
+    </td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- Add a `console.log` statement inside `filterObjects` to print the contents of the array you are returning.
+- When you run the game, you should see arrays of objects printed to the console. If you click on them to expand them, you should see that all objects in each array share the same `type` value.
+- Be sure to delete or comment out the `console.log` statements after checking your work!
+
+<br><br><br><br>
+
+## **TODO 6: moveGameObjects**
+
+🎯 **Goal:** Make all objects actually move by updating their positions based on their speed and the level's scrolling speed!
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate the `moveGameObjects` function**
+
+   - Open **student.js**
+   - Find the function named `moveGameObjects`
+   - This function should take **one argument**: an array of game objects.
+
+2. **Loop through the array of objects**
+
+   - Inside the function, write a loop that iterates over the array you receive.
+
+3. **Store the current object in a variable**
+
+   - Inside the loop, store the current object in a variable for easy access.
+
+4. **Update the object’s position**
+
+   - Modify the object’s position by:
+     - Adding the object’s speed to the current position
+     - Subtracting the level’s speed from the current position
+
+> **Note:** This creates the effect of the object moving in the world while the level scrolls left. A negative object speed means it moves left relative to the ground. A positive level speed means HalleBot is moving right, so we subtract it to simulate the world moving left.
+
+---
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Object Movement</strong>: Each object moves based on its own speed value, which controls how quickly it travels in the world.<br><br>
+      <strong>Level Scrolling</strong>: Subtracting <code>currentLevel.speed</code> pulls all objects left, creating the effect that the player is moving through the world.<br><br>
+    </td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- When you run the game, objects on the screen now move smoothly.
+- Faster objects move further each frame; slower objects move less.
+- All objects should be moving now unless you set their speed to equal the level speed.
+
+<br><br><br><br>
+
+## **TODO 7: Customize Your First Level**
+
+🎯 **Goal:** Update `levels.js` so that **Level 1** now has your own custom layout!
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate Level 1 in `levels.js`**
+
+   - Open **levels.js**
+   - Find the level object whose name corresponds to **"Level 1"**
+   - Inside that level, look for the **`gameObjects`** array; this is where all the objects for the level are defined.
+
+2. **Add (and update) required objects to `gameObjects`**
+
+   - Inside the Level 1 `gameObjects` array, make sure you have at least:
+     - **3 obstacles**
+     - **3 platforms**
+     - **2 powerups**
+     - **3 enemies**
+     - **Exactly 1 goal**
+   - Each entry in `gameObjects` should describe a single object in your level (for example, an enemy, a platform, or a pickup).
+   - Use the `type` field to specify what each object is (such as `"enemy"` or `"platform"`), the `kind` field to specify the specific kind of that type (such as `"spikes"` or `"healthUp"`), and adjust its properties (like `x`, `y`, `width`, etc.) to place it where you want it in the level.
+
+   > **HINT:** _(You can copy and edit existing objects, then change their type, position, and properties.)_
+
+3. **Place the goal at the end of the level**
+
+   - Your **single goal object** should be placed near the end of the level so the player has to travel through your level to reach it.
+   - Make sure there is **only one** goal in Level 1’s `gameObjects` array.
+
+4. **Optionally customize the level name and speed**
+
+   - Inside the Level 1 configuration, look for fields that control:
+     - The **name** of the level (for example, `"Level 1"`)
+     - The **speed** of the level (how fast the world scrolls)
+   - Change the name to something that fits your theme, if you’d like.
+   - Adjust the speed to make the level feel slower or faster. A higher speed will make everything scroll more quickly.
+
+---
+
+### Object Properties Reference
+
+Use this table to help customize how each object behaves in your level.
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">Property</th>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">Description</th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>width</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">How wide the object is in the game world.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>height</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">How tall the object is in the game world.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>hitWidth</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">The width of the object's hitbox (used for collision). This can be smaller or larger than the object actually appears.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>hitHeight</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">The height of the object's hitbox. Can be different from the visual height to adjust how collisions feel.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>speedX</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">Horizontal speed of the object. Positive values move it to the right (or make it go slower if the level is fast); negative values move it to the left.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>speedY</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">Vertical speed of the object. Positive values move it down; negative values move it up.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>minY</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">The minimum <code>y</code> position for objects that move up and down. The object should not move above this value.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>maxY</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">The maximum <code>y</code> position for objects that move up and down. The object should not move below this value.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>contactHealthChange</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">How the player's health changes when colliding with this object. Negative values damage Hallebot; positive values heal.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>contactScoreChange</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">How the player's score changes when colliding with this object. Positive values reward points; negative values can subtract points.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>projectileHealthChange</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">How the player's health changes when the object is destroyed by a projectile. This can be used for hazards or powerups that can be activated from a distance.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>projectileScoreChange</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">How the player's score changes when the object is destroyed by a projectile.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>hp</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">The object's health. <code>0</code> means projectiles pass through without affecting it; a positive number means it can be destroyed after that many hits; <code>Infinity</code> can be used for indestructible objects.</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;"><code>collect</code></td>
+    <td style="padding: 10px; color: #e2e2e2;">Controls whether the object disappears when Hallebot collides with it. <code>true</code> means it is collected/removed; <code>false</code> means it stays in the world.</td>
+  </tr>
+</table>
+
+---
+
+### Type and Kind Reference
+
+At the moment, there is only one "kind" available for each "type," but you can always add in additional kinds later for more variety by uploading new assets and updating the engine code. See the Bonus Challenges for more info! Below are the available types and their kinds without completing the challenges.
+
+<table style="width: 50%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">Type</th>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">Kind</th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">obstacle</td>
+    <td style="padding: 10px; color: #e2e2e2;">spikes</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">enemy</td>
+    <td style="padding: 10px; color: #e2e2e2;">bug</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">powerup</td>
+    <td style="padding: 10px; color: #e2e2e2;">healthUp</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">goal</td>
+    <td style="padding: 10px; color: #e2e2e2;">flag</td>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">platform</td>
+    <td style="padding: 10px; color: #e2e2e2;">basicPlatform</td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- In `levels.js`, Level 1’s `gameObjects` array includes:
+  - At least **3 obstacles**
+  - At least **3 platforms**
+  - At least **2 powerups**
+  - At least **3 enemies**
+  - **Exactly 1 goal** placed near the end of the level
+- Each object uses appropriate properties (such as `width`, `height`, `speedX`, `contactHealthChange`, etc.) to control its size, movement, and behavior.
+- When you run the game:
+  - You can clearly see your custom layout.
+  - The player must travel through your designed level to reach the goal.
+  - Enemies and powerups will _not_ interact with HalleBot or projectiles yet — that comes in the next steps!
+
+<br><br><br><br>
+
+## **TODO 8: handleProjectileCollisions**
+
+🎯 **Goal:** Write the function that checks when projectiles hit objects.
+
+When you finish this TODO, Hallebot should be able to shoot obstacles and destroy them if they have a positive `hp` value.
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate the `handleProjectileCollisions` function**
+
+   - Open **student.js**
+   - Find the function named `handleProjectileCollisions`
+   - This is where you will check for collisions between projectiles and game objects.
+
+2. **Loop through all game objects**
+
+   - Inside `handleProjectileCollisions`, write a loop that iterates over `gameObjects`.
+   - Use `i` as the counting variable for this loop.
+   - On each loop, you should be working with a single game object.
+
+3. **Store the current game object**
+
+   - Inside the game objects loop, create a variable named `currentObject` and store the game object at index `i` in it.
+
+4. **Loop through all projectiles**
+
+   - Still inside the game objects loop, write another loop to go through the `projectiles` array.
+   - Use `j` as the counting variable for this inner loop.
+   - On each inner loop, you will be working with a single projectile.
+
+5. **Store the current projectile**
+
+   - Inside the inner loop, create a variable named `currentProjectile` and store the projectile at index `j` in it.
+
+6. **Check for a collision between projectile and object**
+
+   - For each pair of `currentProjectile` and `currentObject`, use a conditional to check if they are colliding.
+   - Call the helper function `isCollidingWithProjectile(currentProjectile, currentObject)` inside your conditional, which will tell you if the projectile hits the object.
+   - If this function returns `true`, it means the projectile has hit the object.
+   - At this point, your code should look roughly like this:
+
+   ```js
+   for (... ) { // loop over game objects
+       var currentObject = ...; // get current object
+       for ( ... ) { // loop over projectiles
+           var currentProjectile = ...; // get current projectile
+           if (isCollidingWithProjectile(currentProjectile, currentObject) === true) {
+               // Handle collision here
+           }
+       }
+   }
+   ```
+
+7. **Handle the collision**
+
+   - When a collision is detected (the condition is true), call the helper function `handleProjectileObjectCollision(i, j)`. This function will handle damage and score calculations for you.
+
+---
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Nested Loops</strong>: Using a loop inside another loop lets you compare every projectile to every game object. The outer loop uses <code>i</code>, the inner loop uses <code>j</code>.<br><br>
+      <strong>Collision Detection</strong>: The helper function <code>isCollidingWithProjectile(projectile, object)</code> checks whether a projectile is overlapping a game object, based on their positions and sizes.<br><br>
+      <strong>Collision Handling</strong>: Once a collision is found, calling <code>handleProjectileObjectCollision(i, j)</code> applies the result (such as reducing <code>hp</code>, updating score, or removing the object/projectile).<br><br>
+    </td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- When you run the game:
+  - Hallebot’s projectiles can hit obstacles and other objects.
+  - Objects with positive <code>hp</code> are damaged and can be destroyed by projectiles.
+  - Objects with <code>hp = 0</code> are unaffected and let projectiles pass through.
+- Visually, you should see obstacles disappear or change state when shot, confirming that collisions are being handled correctly.
+
+<br><br><br><br>
+
+## **TODO 9: handleHallebotGenericCollisions**
+
+🎯 **Goal:** Detect collisions between HalleBot and most objects.
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate the `handleHallebotGenericCollisions` function**
+
+   - Open **student.js**
+   - Find the function named `handleHallebotGenericCollisions`
+
+2. **Loop through all game objects**
+
+   - Write a loop that iterates through `gameObjects` using `i` as the counting variable.
+   - Inside the loop, create a variable named `currentObject` to store the game object at index `i`.
+
+3. **Skip platforms**
+
+   - Before checking collisions, write a conditional that tests whether the object’s `type` is **not** `"platform"`. Platforms are handled separately by the engine, so we want to ignore them here.
+
+4. **Check for a generic collision**
+
+   - Inside the conditional of step 3, write a **second, separate** conditional that checks whether  
+     `isGenericCollision(currentObject)`  
+     is `true`.
+
+5. **Handle the collision**
+
+   - If both conditions are true (the object is not a platform _and_ HalleBot is colliding with it), call:
+     `handleHallebotGenericCollision(i)`
+
+---
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Object Types</strong>: Different object types behave differently. Platforms use special collision logic, so we ignore them here.<br><br>
+      <strong>Separate Conditionals</strong>: We use two <code>if</code> statements to check multiple conditions. There are other ways to do this, but we haven’t introduced them yet.<br><br>
+    </td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- When you run the game:
+  - HalleBot now takes damage, gains score, or collects powerups when touching them.
+  - Platforms still behave normally and are unaffected by this TODO.
+
+<br><br><br><br>
+
+## **TODO 10: triggerLevelTransition**
+
+🎯 **Goal:** Move to the next level when HalleBot reaches an end marker and complete the game if all levels are finished!
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate the `triggerLevelTransition` function**
+
+   - Open **student.js**
+   - Find the function named `triggerLevelTransition`
+
+2. **Increase the level index**
+
+   - Inside the function, increase the value of `currentLevelIndex` by `1`.
+
+3. **Update `currentLevel`**
+
+   - Set `currentLevel` equal to the level at the new index inside the `levels` array.
+
+4. **Reset the gameObjects array**
+
+   - Before generating the next level, set `gameObjects` to an empty array. This clears all objects from the previous level.
+
+5. **Check if the player reached the final level**
+
+   - After resetting the `gameObjects` array, check if `currentLevelIndex` is greater than or equal to `levels.length`.
+   - If it is, that means there are no more levels left.
+   - In that case, set `player.winConditionMet` to `true` to mark that the player has completed the game.
+
+---
+
+<table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
+  <tr>
+    <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
+      💡 Review Important Concepts
+    </th>
+  </tr>
+  <tr>
+    <td style="padding: 10px; color: #e2e2e2;">
+      <strong>Level Indexing</strong>: <code>currentLevelIndex</code> keeps track of which level the player is currently on. Increasing it points to the next level.<br><br>
+      <strong>Level Data</strong>: Each level’s layout and settings come from the <code>levels</code> array. Updating <code>currentLevel</code> swaps in the new configuration.<br><br>
+      <strong>Resetting State</strong>: Clearing <code>gameObjects</code> ensures old objects don’t carry over into the next level.<br><br>
+      <strong>Win Condition</strong>: If the player moves past the last level in the list, <code>player.winConditionMet</code> is set to <code>true</code> to indicate victory.
+    </td>
+  </tr>
+</table>
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- Completing a level causes the game to load the next one.
+- `currentLevelIndex` increases exactly once per goal reached. Check the HUD to make sure the level name updates correctly.
+- If completing a level that isn't the last level, you should see the new level's objects appear and scenery moving at the new level's speed.
+- When the index moves past the final level, `player.winConditionMet` becomes `true` and you should see a victory message.
+
+<br><br><br><br>
+
+# TODO 11: Customize Your Second Level
+
+🎯 **Goal:** Modify the second level using everything you’ve learned.
+
+---
+
+### Step-by-Step Instructions
+
+1. **🔍 Locate Level 2 in `levels.js`**
+
+   - Open **levels.js**
+   - Find the level object whose name corresponds to **"Level 2"**
+   - Inside that level, look for the **`gameObjects`** array; this is where all the objects for the level are defined.
+
+2. **Add (and update) required objects to `gameObjects`**
+
+   - Inside the Level 2 `gameObjects` array, make sure you have at least:
+     - **5 obstacles**
+     - **4 platforms**
+     - **3 powerups**
+     - **5 enemies**
+     - **Exactly 1 goal**
+
+   > **REMINDER:** _(You can copy and edit existing objects, then change their type, position, and properties.)_
+
+3. **Optionally customize the level name and speed**
+   - Inside the Level 2 configuration, look for fields that control:
+     - The **name** of the level (for example, `"Level 2"`)
+     - The **speed** of the level (how fast the world scrolls)
+   - Change the name to something that fits your theme, if you’d like.
+   - Adjust the speed to make the level feel slower or faster. A higher speed will make everything scroll more quickly.
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- In `levels.js`, Level 2’s `gameObjects` array includes:
+
+  - At least **5 obstacles**
+  - At least **4 platforms**
+  - At least **3 powerups**
+  - At least **5 enemies**
+  - **Exactly 1 goal** placed near the end of the level
+
+- When running your game, complete the first level and verify that Level 2 loads correctly with your custom layout and objects.
+
+<br><br><br><br>
+
+# TODO 12: Make a Third Level from Scratch
+
+🎯 **Goal:** Create an original level that is entirely your own!
+
+---
+
+### Step-by-Step Instructions
+
+1. **Create Level 3 in `levels.js`**
+   - Open **levels.js** and go to the bottom of your `levels` array.
+2. **Add a new level object with the following properties:**
+
+   - `name`: A unique name for your level (e.g., `"Level 3: The Final Challenge"`).
+   - `speed`: Set a scrolling speed for your level.
+   - `gameObjects`: An array where you will define all the objects in your level.
+
+3. **Populate the `gameObjects` array with at least:**
+
+   - **7 obstacles**
+   - **5 platforms**
+   - **4 powerups**
+   - **6 enemies**
+   - **Exactly 1 goal**
+
+   > **TIP:** Use the object properties and type/kind references from TODO 7 to help you define each object.
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- In `levels.js`, Level 3’s `gameObjects` array includes:
+  - At least **7 obstacles**
+  - At least **5 platforms**
+  - At least **4 powerups**
+  - At least **6 enemies**
+  - **Exactly 1 goal** placed near the end of the level
+- When running your game, complete Levels 1 and 2 to verify that Level 3 loads correctly with your custom layout and objects.
+
+<br><br><br><br>
+
+## Explore Bonus Challenges
+
+We've compiled a list of optional **bonus challenges** for you to take this project to the next level.
+
+- Access them on [GitHub here](https://github.com/OperationSpark/runtime-neo/blob/master/BONUS_CHALLENGES.md)
+
+<!-- 4 line breaks between TODOs -->
+
+<br><br><br><br>
+
+## **TODO 13: Go Live**
+
+🎯 **Goal:** Push your changes to GitHub and make your bouncing box game go live.
+
+---
+
+### Step-by-Step Instructions
+
+1. **Open the terminal in your codespace**
+
+   - If the terminal isn’t visible, click the **Hamburger Menu > Terminal > New Terminal**.
+
+2. **Enter the following commands one by one** in the terminal, pressing enter after each command to run it:
+
+   ```bash
+   git add .
+   git commit -m "completed runtime-neo project"
+   git push
+   ```
+
+3. **Wait a few minutes for the changes to go live at your-username.github.io.**
+
+---
+
+<br>
+
+### ✅ **Check Your Work!**
+
+- Visit the site `your-github-username.github.io` to see your website live on the internet. If it doesn’t appear immediately, wait a few minutes and try refreshing your page.
+  - Make sure to replace the text `"your-github-username"` with your actual github username when entering the URL in your browser.
+- Navigate to your Bouncing Box link on your Portfolio page to ensure it is live on the web.
+  - You might need to refresh your page for your changes to appear.
+
+<br>
 <hr>
+<br>
 
-- **3a)** Draw a tree
+# 🎉🎉🎉 Congratulations!
 
-  Let's draw a tree on the screen. We will call it `tree`.
-
-  **FIND:** In `background.js`, above the beginning of the `render` function, there is a comment ` ANIMATION VARIABLES HERE`
-
-  **CODE:** Declare a variable `tree` _outside_ the `render` function and directly below that comment.
-
-  > **IMPORTANT:** You must make the `tree` variable exactly where specified because of something known as "scope". Essentially, by making the `tree` variable outside of the `render` function, it can be used both in the `render` and the `update` functions.
-
-  **FIND:** `TODO 3: part 1` inside of the `render` function
-
-  **CODE:** store a bitmap in `tree` variable and add it to the background. The below code shows you not only how to do this, but how to set default `x` and `y` values for the bitmap as well.
-
-  ```js
-  tree = draw.bitmap("img/tree.png");
-  tree.x = 0;
-  tree.y = 0;
-  background.addChild(tree);
-  ```
-
-  > **TESTING:**
-  > You should now see a tree in your background! Change the values of `tree.x` and `tree.y` so that the tree appears on the ground in front of Halle.
-
-  > **IMPORTANT:** When setting the `tree.y` value, you should use `groundY` as a reference, so you should have something like `tree.y = groundY + 20;` or `tree.y = groundY - 30;` when setting the `y` value. This will be true for all objects from this point on.
-
-<hr>
-
-- **3b)** Move The Tree
-
-  We can perform animation by making changes to our scene in the `update()` function. Remember that it is called once for each frame of the game.
-
-  **FIND:** `TODO 3: part 2` in the `update` function
-
-  The goal is to make the tree move to the left and wrap around the screen if it goes offscreen to the left.
-
-  **CODE:** Add the following code:
-
-  ```js
-  tree.x = tree.x + 1;
-
-  if (tree.x < -200) {
-    tree.x = canvasWidth;
-  }
-  ```
-
-  > **TESTING:**
-  > You should now see the tree moving to the right.
-
-<hr>
-
-- **3c)** Make the tree move to the left. It is up to you to figure out why it is moving to the right, and then fix that issue so that it moves left instead.
-
-  > **TESTING:**
-  > The tree should now be moving to the left
-
-## TODO 4 : Creating a Parallax Effect
-
-### Parallax
-
-<img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/parallax-scrolling-mario.gif">
-
-Parallax is a technique in animation for giving the illusion of depth. When you are moving, things that are close to you move quickly whereas things that are very far away may move slowly or not appear to move at all. You will want to do that by adding in more background pieces.
-
-<hr>
-
-- **4a)** Add buildings to the background
-
-  **FIND:** where the `tree` variable was declared (_NOT_ where it was defined in the `render` function)
-
-  **CODE:** After the declaration of `tree` declare a variable `buildings` and assign it an empty array. We will use this array to collect some drawings.
-
-  > **HINT:** an empty array is simply `[]`
-
-  **FIND:** `TODO 4: part 1` inside of the `render` function
-
-  **CODE:** create several rectangles using a `for` loop and add them to `buildings` array. You can use the following code, but make sure you understand what each line of it does.
-
-  ```js
-  for (var i = 0; i < 5; ++i) {
-    var buildingHeight = 300;
-    var building = draw.rect(75, buildingHeight, "LightGray", "Black", 1);
-    building.x = 200 * i;
-    building.y = groundY - buildingHeight;
-    background.addChild(building);
-    buildings.push(building);
-  }
-  ```
-
-  > **TESTING:**
-  > You should see this:
-  > <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/halleBuildings.png">
-
-<hr>
-
-- **4b)** Change how the buildings appear
-
-  **CODE:** Edit the copied code to give the buildings different heights and colors than the default.
-
-  > **CHALLENGE:** Give the buildings random heights.
-  >
-  > **HINT:** Math.random() is your friend for making random heights.
-
-  <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/halleBuildings2.png">
-
-<hr>
-
-- **4c)** Make the buildings move
-
-  **FIND:** `TODO 4: part 2` in the `update` function
-
-  **CODE:** Now, write code in `update` that animates the buildings so that they move towards Halle. We already know how to move the `tree`, so moving the buildings won't be too hard!
-
-  However, our `buildings` Array contains the building objects that we want to move. This means that **Iteration** is required!
-
-  > **HINT:** Remember, to iterate, we can create a `for` loop that looks like this:
-  >
-  > ```js
-  > for (var i = 0; i < myArray.length; i++) {
-  >   var eachElement = myArray[i];
-  >
-  >   // code to do something with each element
-  > }
-  > ```
-  >
-  > Recall what your array name is before making the loop. If you use generic names like `myArray`, your code will not work (because you never made variables with that name)!
-
-<hr>
-
-- **4d)** Implement Parallax
-
-  **CODE:** Now make the buildings and tree move at different speeds. Recall what determined the tree's direction, because that's the same thing that determines speed!
-
-  > **CHALLENGE:** Change your building / box drawings to something unique!
-
-  > **TESTING:**
-  > At this point, the buildings should be moving to the left, and they should be going at a different speed than the tree.
-
-## TODO 5 : Create Your First Obstacle
-
-You've created a rad background and are now ready to move on to gameplay. You'll be coding up and designing some game elements which Halle can interact with. The game manager provides an API for creating objects which move around the screen and can be run into, jumped over, or shot with Halle's gun.
-
-An obstacle is the simplest element in our game. It moves at a fixed speed toward Halle as the game progresses. The obstacle must be avoided by either jumping or ducking and cannot be destroyed by being shot with Halle's gun. If the obstacle collides with Halle, Halle takes damage. If Halle takes enough damage, she dies and the game is over.
-
-<hr>
-
-- **5a)** Create the hitzone
-
-  **FIND:** in `js/runLevels.js` inside of the `runLevelInGame` function, look for the comment `// BEGIN EDITING YOUR CODE HERE`
-
-  **CODE:** Add in the following lines of code. The first two lines define the size of the hitbox (an invisible region that determines if Hallebot actually touches the obstacle) and how much damage the obstacle causes on impact. The last line creates the obstacle.
-
-  ```js
-  var hitZoneSize = 25;
-  var damageFromObstacle = 10;
-  var sawBladeHitZone = game.createObstacle(hitZoneSize, damageFromObstacle);
-  ```
-
-  > **NOTE:** This obstacle has no image or position yet, and has in fact not even been added to the game. As such, you won't see anything new if you preview your game at this point.
-
-<hr>
-
-- **5b)** Position the hitzone
-
-  **CODE:** Position that obstacle hitzone somewhere on screen by modifying the `x` and `y` properties of `sawBladeHitZone`, then add the obstacle to the game. Add this code to the code you just wrote:
-
-  ```js
-  sawBladeHitZone.x = 400;
-  sawBladeHitZone.y = 100;
-  game.addGameItem(sawBladeHitZone);
-  ```
-
-  Once this is done correctly, you should see a gray circle on the screen which moves towards Halle.
-
-  <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/grayCircle.png">
-
-  > **NOTE:** The circle you see on the screen is the "hitzone" for the obstacle. Once that hitzone collides with Halle, you should see Halle's health indicator decrease by the amount you specified in `damageFromObstacle`.
-
-  **CODE:** Change the `y` property of `sawBladeHitZone` so that it eventually collides with Halle
-
-  <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/halleHitzone.png">
-
-  > **OPTIONAL:** Halle has hitzones too. Open up `init.js` and find the `debugHalleHitZones`(line 27) variable and change it to `true` You should now see the circles that make up Halle's hitzone.
-
-<hr>
-
-- **5c)** Add an image to your hitzone
-
-  The hitzones in our game are used for collision detection and always present, but when we are playing our game we don't actually show them. Instead of circles, we draw something that represents our obstacle. Let's make our first obstacle be a saw blade.
-
-  **FIND:** `runLevels.js`, right after the last code you wrote.
-
-  **CODE:** Add the following code:
-
-  ```js
-  var obstacleImage = draw.bitmap("img/sawblade.png");
-  sawBladeHitZone.addChild(obstacleImage);
-  ```
-
-  This loads up an image and adds it to our obstacle. You should now see a saw blade on the screen.
-
-  <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/sawBlade.png">
-
-  > **IMPORTANT:** You should also notice that saw blade doesn't fit within the hitzone. This is because the top left corner of the box that surrounds the sawblade image is placed at the center of `sawBladeHitZone` hitzone. You must alter the `x` and `y` properties of the _image_ to make it line up with the hitzone.
-
-  **CODE:** Adjust the `x` and `y` property of `obstacleImage` so that it fits perfectly within the hit zone of `sawBladeHitZone`. Change their values to be exactly the negative of the hitbox size. For example, if the size is 10 (it's not), then you would set both `obstacleImage.x` and `obstacleImage.y` to be `-10`.
-
-  > **TESTING:**
-  > When you are done you should see:
-  >
-  > <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/sawBlade2.png">
-
-  > **NOTE:** if you want to hide your hitzones, you can do so by
-  >
-  > 1. In `init.js`, change the `debugHalleHitZones` variable to false.
-  > 2. In `js/runLevels.js` pass `false` to the method `game.setDebugMode()`
-
-## TODO 6 : Make Many Obstacles
-
-Now that we know the sequence to make a single sawblade, let's make more!
-
-Rather than copy-pasting the 10 lines of code each time we want another sawblade, let's instead turn those 10 lines into a **Function**!
-
-- **6a)** Take the 10 lines of code you just wrote for creating a single sawblade and turn them into a Function that can be reused.
-
-  **CODE:** Create the following function:
-
-  - **Name:** `createSawBlade`
-  - **Parameters:**
-    1. `x`: the `x` position of the new saw blade's hitzone
-    2. `y`: the `y` position of the new saw blade's hitzone
-  - **Returns:** Nothing
-  - **Description:**
-    1. This function should contain the 10 lines of code from TODO 6 that are used to create a new saw blade.
-    2. `sawBladeHitZone.x` and `sawBladeHitZone.y` should be assigned the values of the parameters instead of being hard coded.
-
-  **CODE:** Once you have created your Function, call it 3 times with different arguments for `x` and `y`. You should place the saw blades so Halle can jump over some and duck others. **Don't spend too much time on positioning, as you will be changing this part later.**
-
-  > **TESTING:**
-  > Your game should look something like this, except the saw blades might be in different locations.
-
-  > <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/threeBlades.png">
-
-> **HINTS:** <details> <summary> Click the arrow if you want hints! </summary>
-> To declare a Function, we can write:
->
-> ```js
-> function myFunctionName(parameter1Name, parameter2Name) {
->   // your code to be reused goes here
-> }
-> ```
->
-> When turning a sequence of code into a Function that uses Parameters, identify the data values in that sequence that depend on user-input and replace those with Parameters.
->
-> For example, consider this sequence that calculates an average of two numbers and then prints it to the console:
->
-> ```js
-> var average1 = (20 + 40) / 2;
-> console.log("the average of " + 20 + " and " + 40 + " is " + average1); //==> The average of 20 and 40 is 30
->
-> var average2 = (5 + 10) / 2;
-> console.log("the average of " + 5 + " and " + 10 + " is " + average2); //==> The average of 5 and 10 is 7.5
-> ```
->
-> If you wanted to make this sequence into a Function, we might write:
->
-> ```js
-> function average(x, y) {
->   var average = (x + y) / 2;
->   console.log("the average of " + x + " and " + y + " is " + average);
-> }
-> ```
->
-> Notice that the hard-coded numbers to be averaged have been replaced by the parameters `x` and `y` each time they are used.
->
-> And then we could call the Function, passing in values that will be held by `x` and `y` and then used by the Function:
->
-> ```js
-> average(20, 40); //==> The average of 20 and 40 is 30
-> average(5, 10); //==> The average of 5 and 10 is 7.5
-> ```
->
-> </details>
-
-- **6b)** Make sure that at this point you have all of your sawBlade code confined to your `createSawBlade` function. If you copy-pasted the code into the function, please delete the original code at this point.
-
-## TODO 7 : Enemies!
-
-Obstacles are only one kind of thing you might find in a game. In most games, you have enemies you have to avoid or shoot as well as different items which you can collect to increase your score or give you powers. These are slightly more complex than obstacles, but you're ready to do them now.
-
-- **7a)** We are going to create a new game item similar to how we created our other obstacles. Add the following code:
-
-  ```js
-  var enemy = game.createGameItem("enemy", 25);
-  var redSquare = draw.rect(50, 50, "red");
-  redSquare.x = -25;
-  redSquare.y = -25;
-  enemy.addChild(redSquare);
-  ```
-
-  > **READ:** Notice that here we use `game.createGameItem` instead of `game.createObstacle`. These two functions are similar, but `game.createGameItem` gives us more control over how the new object will behave in the game.
-
-- **7b)** Now that you have code to create the enemy, you need to position the `enemy` on screen:
-
-  ```js
-  enemy.x = 400;
-  enemy.y = groundY - 50;
-  ```
-
-- **7c)** Finally you must call `addGameItem()` in order to show the enemy on screen.
-
-  ```js
-  game.addGameItem(enemy);
-  ```
-
-  > **TESTING:**
-  > When that is done correctly you should see a red square on the screen. It will not be moving (yet).
-  >
-  > <img src="https://raw.githubusercontent.com/OperationSpark/images/refs/heads/master/hs-curriculum/fsd-projects/runtime/redSquare.png">
-
-> **CHALLENGE:** Customize how your enemy looks. Try making it bigger or drawing some other shapes.
-
-## TODO 8 : Enemy Properties
-
-The variable `enemy` is an object created by `createGameItem()` which has a number of properties you can set in order to customize how the item behaves in the game. In this step, we are going to play around with those properties.
-
-- **8a)** `velocityX`, `velocityY`, and `rotationalVelocity`
-
-  **READ:** The above properties affect the movement of game items. For example, if you wrote `enemy.velocityX = 1;`, then the enemy would move to the right at a rate of 1 pixel per frame.
-
-  **CODE:** Assign values to `enemy.velocityX` and `enemy.rotationalVelocity` to make the enemy move and spin. Both properties should be given numbers as values. Optionally, you may also set the enemy's `velocityY` property to a value, though this isn't recommended.
-
-- **8b)** `onPlayerCollision`
-
-  **READ:** The `onPlayerCollision` property holds a different kind of value. Instead of a number or a string, its value is a function. This function is called whenever that game item collides with Halle. You may have noticed that our enemy currently passes through Halle without any kind of effect. That is because when the game item is first created, the function in the `onPlayerCollision` property does nothing.
-
-  **CODE:** Make it so that the `onPlayerCollision` function does something. First, write an empty function and assign it to the `onPlayerCollision` property.
-
-  ```js
-  enemy.onPlayerCollision = function () {};
-  ```
-
-  Next, add the line `game.changeIntegrity(-10)` into the function body. This will cause Halle to lose health when she collides with an enemy. Putting a positive number would increase her health. Give a number that you think is appropriate for this collision, then test your game. If you want to do more than simply change health, feel free to do so.
-
-- **8c)** `onProjectileCollision`
-
-  The `onProjectileCollision` property works much like `onPlayerCollision`, but instead the function is called whenever Halle successfully shoots the game item.
-
-  **CODE:** Create a new empty function and assign it to `enemy.onProjectileCollision`. Then, add the following lines of code to the function body.
-
-  ```js
-  game.increaseScore(100);
-  enemy.fadeOut();
-  ```
-
-  The above code will increase your score by 100 and also make the enemy vanish when it is shot. Set the score to whatever value you think is best, and optionally change `fadeout` to one of the following:
-
-  - `shrink()` will cause the item to decrease in size out of existence
-  - `flyTo(x,y)` will cause the item to quickly move to a place on screen defined by `x` and `y`
-
-## TODO 9 : Enemy Function
-
-**CODE:** You now should know enough to make your own enemy. To get started, take all of the code you wrote in TODOs 7 & 8 and move it into a new function called `createEnemy`
-
-```js
-function createEnemy() {
-  // all code from TODO 11 and 12
-}
-```
-
-Introduce two parameters `x` and `y` into your function
-
-```js
-function createEnemy(x, y) {
-  // all code from TODO 11 and 12
-}
-```
-
-Then use `x` and `y` in your function body to place the enemy in a location given by those parameters.
-
-You can now call the `createEnemy()` function multiple times to make several enemies.
-
-```js
-createEnemy(400, groundY - 10);
-createEnemy(800, groundY - 100);
-createEnemy(1200, groundY - 50);
-```
-
-Once you have completed this step, you will have working enemies for your game.
-
-## TODO 10 : Design A Reward
-
-Now that we have Obstacles and Enemies, we need a reward for HalleBot to get!
-
-**CODE:** Make a function `createReward` that will create a reward (a gameItem) with a few special properties:
-
-- When HalleBot collides with it, it should disappear, and either the score should be increased, or Hallebot's health should go up
-- It should disappear when shot
-
-Please note that the `createReward` function will be more like the `createEnemy` function than either of your "createObstacle" functions.
-
-## TODO 11 : Add an End-Of-Level Marker
-
-Now it's time to add one last object to the game. This is the end-of-level marker. There should only be one per level, and it should be at the end of each level.
-
-**CODE:** Make a function `createMarker` that will create an end-of-level marker with the following properties.
-
-- When HalleBot collides with it or shoots it, then the level should transition to the next level. To do so, you need to call the `startLevel()` function in both the `onProjectileCollision` and `onPlayerCollision` function methods.
-
-Please make sure that the marker cannot be missed by HalleBot. You will also want to make sure that if you shoot it, there is nothing else on the screen at the time, as moving on to the next level does NOT remove existing objects from the current level.
-
-## TODO 12 : Use Level Data to Create Obstacles
-
-In a professional game, there are two important parts to creating levels:
-
-- game designers build/design a game by determining what components of a game should exist and where, and they store this information as data
-- the programmers write the code for a game engine which uses this data to build the game world
-
-This data, as well as all of the artwork, defines the entire world of the game. Separating the game code from the data allows you to easily modify the behavior and gameplay of the game without actually modifying the code.
-
-For runtime, this data is stored in the `levelData` variable in `js/levelData.js`.
-
-**FIND:** the `levelData` variable near the top of `js/levelData.js`. It should look like this:
-
-```js
-var levelData = [
-  {
-    name: "Robot Romp",
-    number: 1,
-    speed: -3,
-    gameItems: [
-      { type: "sawblade", x: 400, y: groundY },
-      { type: "sawblade", x: 600, y: groundY },
-      { type: "sawblade", x: 900, y: groundY },
-    ],
-  },
-  {
-    name: "Robot Rampage",
-    number: 2,
-    speed: -3,
-    gameItems: [
-      { type: "sawblade", x: 400, y: groundY },
-      { type: "sawblade", x: 600, y: groundY },
-      { type: "sawblade", x: 900, y: groundY },
-    ],
-  },
-];
-```
-
-> **IMPORTANT:** Notice what is going on here. `levelData` is an array of objects. Inside each object, there is a property `gameItems` whose value is an **Array** of more **Objects**. In `levelData[0].gameItems` for instance, you should see three Objects, each with a `.type`, `.x`, and `.y` property.
-
-<hr>
-
-- **12a)** Add more gameItems to the `gameItems` arrays.
-
-  **CODE:** Add in _at least_ one of each of the other types of objects you can create. So, you should have at least three saws, at least one enemy, at least one reward, and an end-of-level marker in both the level 1 and level 2 data.
-
-  For instance, to add in a reward, you could put:
-
-  ```js
-  { "type": "reward", "x": 2000, "y": groundY - 60},
-  ```
-
-  The value of the `"type"` property (e.g. "sawblade", "reward") can be whatever you want. Just make sure you keep track of which is which!
-
-- **12b)** Add more levels to the game!
-
-  **CODE:** You can add more levels to the game as well. Notice how each level is an object in the `levelData` array. So, you can make another object (or copy/paste an existing one) at the end of the array to make more levels! **You must make at least 1 more level**, but you can make more if you want as well.
-
-## TODO 13 : Loop Over Data
-
-Now that you have a lot of level data, you need to make your program actually use that data to build the levels.
-
-> **REMINDER: `levelData` is an array of objects, and each object stores (among other things) another array of objects.** So, for example, if you wanted to get an object representing the second game item in memory, you could write `var secondObject = levelData[0].gameItems[1];`, and if you wanted to get the `type` property from that object, you could then say `var secondType = secondObject.type;`. Note how **accessing values in the data requires a combination of dot notation and bracket notation**.
-
-<hr>
-
-- **13a)** Select the current level's object
-
-  **READ:** `levelData` is an array of objects, and there is a variable called `currentLevel` that keeps track of which level you are currently on.
-
-  **CODE:** Create a new variable called `level`. Then, store the corresponding level object inside of that variable. You can do this using the `levelData` array, bracket notation, and `currentLevel` as the index for the bracket notation.
-
-- **13b)** Get the array from the `level` object.
-
-  **CODE:** Create a new variable called `levelObjects`. Then, store the `gameItems` property from your `level` object into `levelObjects`.
-
-- **13c)** Loop over the `levelObjects` array.
-
-  **CODE:** Your task is to use a `for` loop and iterate through the `levelObjects` array. During each loop, call the `createSawblade()`, `createEnemy()`, `createReward()`, and `createMarker()` functions using each object's `.x` and `.y` properties as arguments.
-
-  To decide on which function to call, you will need to use each Object's `.type` value (for instance, `"sawblade"`) in a **series of conditional statements**.
-
-> **HINTS:** <details> <summary> Open to see hints </summary>
->
-> **Objects** and **Arrays** are called _collections_ because they are used to collect many pieces of data. They are also considered complex because they can hold any data type, including other arrays or objects.
->
-> > **DATA ACCESS:**
-> > To access an element of an array you can use _Bracket Notation_ like so: `array[index]`.
-> >
-> > To access a property value in an Object you can use _Dot Notation_ like so `object.propertyName`.
-> >
-> > For nested collections, use one after the other. For example, to access the first object in the array `gameObjects` we would write:
-> >
-> > ```js
-> > var firstGameItemObject = gameObjects[0];
-> > ```
-> >
-> > Then, to access the `.x` and `.y` properties of that Object we could write:
-> >
-> > ```js
-> > var firstX = firstGameItemObject.x;
-> > var firstY = firstGameItemObject.y;
-> > ```
-> >
-> > To access the `.type` property of the object, you could write:
-> >
-> > ```js
-> > var firstType = firstGameItemObject.type;
-> > ```
->
-> > **CHECKING THE OBJECT TYPE:**
-> > Once you have an object type, you can then use a conditional to check if the type is (for example) `"sawblade"`. If it is, you could create a sawblade using this data:
-> >
-> > ```js
-> > createSawBlade(firstX, firstY);
-> > ```
-> >
-> > You, of course, have more than one type to check for, so you will need to expand your code accordingly.
->
-> > **ITERATING:**
-> > To run this code with each value in the `gameObjects` Array, we can iterate. Remember, to iterate, we can create a `for` loop that looks like this:
-> >
-> > ```js
-> > for (var i = 0; i < myArray.length; i++) {
-> >   var eachElement = myArray[i];
-> >
-> >   // code to do something with each element
-> > }
-> > ```
->
-> > **REMINDER:** All of the above code is to give you _examples_ of how your code should look. Simply copy-pasting what is above will not give you working code. You are _not_ trying to get just the first object from the array, and you do not have an array called `myArray`, among other issues.
-> >
-> > It is up to you to figure out how to adapt the code provided to work for your program. What do you have to work with, and what do you need to do with it? If you can answer these questions, then you can complete **13c**!
->
-> </details>
-
-<hr>
-
-- **13d)** Cleanup
-
-  Now that your loop handles iteration over `levelData.gameItems` and also calling your object creation functions, you don't need the other function calls in your code.
-
-  **CODE:** Remove all function calls (except the ones in your for loop) to `createSawblade`, `createReward`, etc.
-
-## TODO 14 : Go Live
-
-Enter the following commands, pressing ENTER after each one:
-
-```bash
-git add .
-git commit -m 'add runtime project'
-git push
-```
-
-Give it a couple minutes and you should be able to view the additions to your website live on the web at `username.github.io` (Where `username` is your own GitHub username.)
-
-# Congratulations
-
-You've written your first game! Give yourself a chance to play with what you created. Think about how you could make it better and what you would like to see in the game. Then, try changing the code to make it happen.
-
-Any of the code in your game can be modified. Look around in the source code and try to understand it. You can read the documentation for [easel.js](http://www.createjs.com/docs/easeljs/modules/EaselJS.html) to draw more interesting shapes or [tween.js](http://www.createjs.com/tweenjs) to make interesting animations.
-
-Good luck!
+You’ve built a full Runtime Neo multi-level platformer!  
+Your game now includes custom scenery, moving objects, collisions, and complete level transitions.  
+Share your creation and challenge friends to beat your levels! 🎉🎉🎉
